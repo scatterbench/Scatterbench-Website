@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1a1a1a">
+  <meta name="description" content="ScatterBench: clear, detailed PC gaming benchmark results and interactive performance graphs.">
+  <title>Home | ScatterBench</title>
+  <link id="site-favicon" data-image="scatterbench2.png" rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMxYTFhMWEiLz48cmVjdCB4PSIzIiB5PSIzIiB3aWR0aD0iNTgiIGhlaWdodD0iNTgiIHJ4PSIxMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjNkZThhIiBzdHJva2Utd2lkdGg9IjMiLz48dGV4dCB4PSIzMiIgeT0iNDIiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjI2IiBmb250LXdlaWdodD0iODAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZjNkZThhIj5TQjwvdGV4dD48L3N2Zz4=">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+
+/* ScatterBench homepage — matches the converter's exported editorial report. */
+:root{color-scheme:dark;--bg:#1a1a1a;--panel:#232629;--panel-raised:#282c30;--panel-deep:#1d2023;--border:#383d42;--muted:#c2c7cb;--dim:#b3b9be;--text:#f5f4ee;--gold:#f3d875;--gold-light:#ffe9a2;--blue:#76c8eb;--green:#9bd7ac;--red:#ef9b9b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:16px/1.65 Arial,Helvetica,sans-serif}
+a{color:var(--gold)}a:hover{color:var(--gold-light)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+header{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:21px max(30px,calc((100% - 1160px)/2));border-bottom:1px solid var(--border);background:var(--bg)}
+header .logo{font-family:Inter,Arial,sans-serif;font-size:22px;font-weight:800;letter-spacing:-1px;color:#fff;text-decoration:none;white-space:nowrap;line-height:normal;-webkit-text-stroke:0}
+header .logo span{color:#f3de8a}
+header nav{display:flex;flex-wrap:wrap;gap:20px}
+header nav a{font-size:14px;font-weight:600;color:#d6d1bf;text-decoration:none}
+header nav a:hover,header nav a:focus-visible,header nav a.active{color:var(--gold)}
+main{max-width:1220px;margin:0 auto;padding:0 30px 32px;min-width:0}
+.hero{padding:42px 0 30px;border-bottom:1px solid var(--border);margin-bottom:26px}
+.eyebrow{font:700 13px/1.4 Arial,sans-serif;color:var(--gold);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:13px;overflow-wrap:anywhere}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(285px,1fr);align-items:start;gap:38px}
+.hero-grid>*{min-width:0}
+.hero h1{font-size:clamp(32px,4.1vw,53px);line-height:1.13;letter-spacing:-1.2px;margin:0 0 17px;overflow-wrap:anywhere}
+.hero h1 span{color:var(--gold)}
+.intro{font-size:16px;line-height:1.75;color:#e0e2e2;max-width:620px;margin:0 0 20px;overflow-wrap:anywhere}
+.buttons{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.button,.subtle-link,.open-benchmark{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:9px 14px;border:1px solid #50565a;border-radius:0;background:#2b2f32;color:var(--text);font-size:14px;font-weight:700;line-height:1.5;text-decoration:none;text-align:center}
+.button{background:var(--gold);border-color:var(--gold);color:#1a1a1a}
+.button:hover{background:var(--gold-light);border-color:var(--gold-light);color:#1a1a1a}
+.subtle-link:hover,.open-benchmark:hover{background:var(--panel-deep);border-color:var(--gold);color:var(--gold-light)}
+.preview{background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--gold);padding:19px 23px;min-width:0}
+.preview-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px}
+.preview-label{font-size:13px;line-height:1.4;color:var(--muted);font-weight:700;letter-spacing:.65px;text-transform:uppercase}
+.preview h2{font-size:19px;line-height:1.35;margin:0 0 4px;overflow-wrap:anywhere}
+.preview p{font-size:14px;line-height:1.55;color:var(--muted);margin:0;overflow-wrap:anywhere}
+.youtube-stage{position:relative;aspect-ratio:16/9;background:var(--panel-deep);border:1px solid var(--border);overflow:hidden;margin:14px 0 10px}
+.youtube-thumb{display:block;position:relative;width:100%;height:100%;margin:0;padding:0;border:0;background:var(--panel-deep);color:#fff;cursor:pointer}
+.youtube-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.youtube-thumb:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0004,#0001);pointer-events:none}
+.youtube-play-icon{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;width:68px;height:48px;background:#e62117;color:#fff;font-size:21px;padding-left:3px;border-radius:13px;z-index:1}
+.youtube-thumb:hover .youtube-play-icon,.youtube-thumb:focus-visible .youtube-play-icon{background:#ff1b10;transform:translate(-50%,-50%) scale(1.05)}
+.youtube-thumb:focus-visible{outline-offset:-3px}
+.youtube-stage iframe{display:block;width:100%;height:100%;border:0}
+.preview-footer{border-top:1px solid var(--border);padding-top:9px;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.youtube-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.preview-footer a{font-size:14px;font-weight:700;color:var(--gold);text-decoration:none}
+.preview-footer a:hover{text-decoration:underline;text-underline-offset:3px}
+#latest{margin:0 0 32px;scroll-margin-top:18px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 16px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.section-head h2{font-size:24px;line-height:1.3;letter-spacing:-.35px;margin:0;display:flex;align-items:center;gap:10px}
+.section-head h2::before{content:'';height:17px;width:3px;background:var(--gold);display:inline-block;flex:none}
+.featured-grid{display:grid;gap:12px}
+.benchmark{background:var(--panel);border:1px solid var(--border);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px;padding:20px;min-width:0}
+.benchmark-info{min-width:0;overflow-wrap:anywhere}
+.benchmark .category{display:inline-block;font-size:12px;font-weight:700;color:var(--gold);letter-spacing:.5px;border:1px solid var(--border);background:var(--panel-deep);padding:4px 7px;margin-bottom:9px}
+.benchmark h3{font-size:19px;line-height:1.35;margin:0 0 4px}
+.benchmark p{font-size:14px;line-height:1.55;margin:0;color:var(--muted)}
+.benchmark-side{display:grid;grid-template-columns:repeat(2,minmax(142px,1fr)) auto;align-items:stretch;gap:1px;background:var(--border);border:1px solid var(--border);min-width:0}
+.metric{background:var(--panel-deep);padding:15px 17px;border-top:2px solid #75663a;min-width:0}
+.metric .number{font:700 27px/1.15 Arial,sans-serif;color:var(--gold);font-variant-numeric:tabular-nums;letter-spacing:-.55px;white-space:nowrap}
+.metric .unit{font:600 11px/1.3 Arial,sans-serif;color:var(--muted);letter-spacing:0}
+.metric .name{font-size:12px;line-height:1.4;color:var(--muted);margin-top:7px}
+.open-benchmark{align-self:stretch;background:var(--panel-raised);border:0;color:var(--gold);white-space:nowrap}
+.open-benchmark:hover{box-shadow:inset 0 0 0 1px var(--gold)}
+@media(max-width:1050px){.hero-grid{gap:22px}.benchmark{grid-template-columns:minmax(0,1fr);gap:16px}}
+@media(max-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr);gap:18px}.preview{max-width:640px}.benchmark-side{grid-template-columns:repeat(2,minmax(0,1fr)) auto}}
+@media(max-width:700px){body{font-size:16px;line-height:1.65}main{padding:0 12px 24px}header{padding:13px 12px;gap:10px;align-items:flex-start}header nav{width:100%;gap:0 15px}header nav a{display:inline-flex;align-items:center;min-height:44px;font-size:14px}.hero{padding:23px 0 20px;margin-bottom:22px}.hero h1{font-size:clamp(28px,8vw,40px);letter-spacing:-.65px}.preview{padding:15px}.section-head h2{font-size:22px}.benchmark{padding:14px}.benchmark-side{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{padding:13px 12px}.metric .number{font-size:25px}.open-benchmark{grid-column:1/-1}.button,.subtle-link,.open-benchmark{min-height:44px}#latest{margin-bottom:24px}}
+@media(max-width:360px){.metric .number{font-size:22px}.metric{padding:12px 9px}}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes sb-intro{from{opacity:.88;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+ @keyframes sb-quiet-reveal{from{opacity:.68;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+ .hero-grid{animation:sb-intro 360ms ease-out}.eyebrow{animation:sb-quiet-reveal 300ms ease-out}.featured-grid{animation:sb-quiet-reveal 340ms ease-out}
+ header nav a,.button,.subtle-link,.open-benchmark,.benchmark,.youtube-play-icon{transition:color 160ms ease,background-color 160ms ease,border-color 160ms ease,transform 150ms ease}
+ @media(hover:hover) and (pointer:fine){header nav a{position:relative}header nav a::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform 180ms ease}header nav a:hover::after,header nav a:focus-visible::after{transform:scaleX(1)}.benchmark:hover{border-color:#62645b}}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Rotating typewriter headline. Both lines retain their original colors. */
+.hero h1.typewriter{min-height:2.26em}
+.hero h1 .type-line{display:block;color:inherit;min-height:1.13em;overflow-wrap:normal}
+.hero h1 .type-accent{color:var(--gold)}
+.typewriter.is-typing .type-line.is-active::after{content:"";display:inline-block;width:2px;height:.87em;margin-left:5px;vertical-align:-.025em;background:var(--gold);animation:sb-caret .85s step-end infinite}
+@keyframes sb-caret{0%,100%{opacity:1}50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.typewriter .type-line::after{display:none!important}}
+
+
+/* Alternate preview modes and optional benchmark fields. */
+.preview-chart{display:block;width:100%;height:auto;margin:14px 0 8px}
+.chart-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin:0 4px 14px}
+.preview-media-link{display:block;text-decoration:none;margin:14px 0 10px}
+.preview-image{display:block;width:100%;max-height:280px;object-fit:cover;background:var(--panel-deep);border:1px solid var(--border)}
+.preview-embed{display:block;width:100%;height:255px;margin:14px 0 10px;border:1px solid var(--border);background:var(--panel-deep)}
+.youtube-placeholder{height:100%;display:grid;place-items:center;padding:18px;text-align:center;font-size:13px;color:var(--muted)}
+.benchmark-side{grid-template-columns:repeat(var(--metric-count,2),minmax(142px,1fr)) auto}
+.benchmark-side.no-link{grid-template-columns:repeat(var(--metric-count,2),minmax(142px,1fr))}
+.benchmark-side.no-metrics{grid-template-columns:minmax(0,1fr)}
+@media(max-width:900px){.benchmark-side{grid-template-columns:repeat(var(--metric-count,2),minmax(0,1fr)) auto}.benchmark-side.no-link{grid-template-columns:repeat(var(--metric-count,2),minmax(0,1fr))}.benchmark-side.no-metrics{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.benchmark-side,.benchmark-side.no-link{grid-template-columns:repeat(var(--metric-count,2),minmax(0,1fr))}.benchmark-side.no-metrics{grid-template-columns:minmax(0,1fr)}.metric .number{white-space:normal;overflow-wrap:anywhere}}
+@media(max-width:550px){.preview-embed{height:220px}}
+.hero h1 .type-line{overflow-wrap:anywhere}
+
+</style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo" aria-label="ScatterBench home">Scatter<span>Bench</span></a>
+    <nav aria-label="Main navigation">
+      <a class="active" aria-current="page" href="index.html">Home</a>
+      <a href="games.html">Games</a>
+      <a href="hardware.html">Hardware</a>
+      <a href="https://discord.gg/VrHx9UgXsH" target="_blank" rel="noopener noreferrer">Discord ↗</a>
+      <a href="https://www.youtube.com/@ScatterBench" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+      <a href="https://buymeacoffee.com/scatterbench" target="_blank" rel="noopener noreferrer">Donate ↗</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="eyebrow">PC gaming / Benchmark analysis</div>
+      <div class="hero-grid">
+      <div>
+        <h1 id="hero-title" class="typewriter" aria-label="Performance measurements. In one place."><span id="type-first" class="type-line" aria-hidden="true">Performance measurements.</span><span id="type-second" class="type-line type-accent" aria-hidden="true">In one place.</span></h1>
+        <p class="intro">Explore PC gaming benchmarks with detailed framerate graphs, frametimes, and hardware monitoring. All the numbers that matter, in one place.</p>
+        <div class="buttons">
+          <a class="button" href="graphs.html">Explore benchmarks <span aria-hidden="true">↗</span></a>
+          <a class="subtle-link" href="#latest">Latest test ↓</a>
+        </div>
+      </div>
+      <div class="preview youtube-preview" aria-label="Benchmark preview">
+   <div class="preview-head"><span class="preview-label">BENCHMARK VIDEO</span></div>
+   <h2>GTA V Enhanced - Tested</h2><p>Watch the latest ScatterBench benchmark gameplay.</p>
+   <div class="youtube-stage" id="youtube-stage" data-video-id="DDHN7yF0nZc" aria-label="Video preview"><button type="button" class="youtube-thumb" id="youtube-play" aria-label="Play benchmark video"><img src="https://i.ytimg.com/vi/DDHN7yF0nZc/hqdefault.jpg" alt="YouTube benchmark video thumbnail" loading="lazy"><span class="youtube-play-icon" aria-hidden="true">▶</span></button></div>
+   <div class="preview-footer preview-footer-right"><span class="youtube-links"><a id="youtube-watch" href="https://www.youtube.com/watch?v=DDHN7yF0nZc" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a></span></div>
+  </div>
+      </div>
+    </section>
+    <section id="latest" aria-labelledby="latest-heading">
+ <div class="section-head"><h2 id="latest-heading">Featured benchmarks</h2></div>
+ <div class="featured-grid"><article class="benchmark">
+  <div class="benchmark-info"><div class="category">Games</div><h3>GTA 5 Enhanced</h3><p>Ryzen 7 5700X · MSI RX 6700XT MECH 2X · Game version:</p></div>
+  <div class="benchmark-side" style="--metric-count:2"><div class="metric"><div class="number">69.29 <span class="unit">FPS</span></div><div class="name">Average framerate</div></div><div class="metric"><div class="number">44.39 <span class="unit">FPS</span></div><div class="name">1% low framerate</div></div><a class="open-benchmark" href="https://scatterbench.com/GTA_5_Enhanced" aria-label="View GTA 5 Enhanced benchmark results">View results <span aria-hidden="true">↗</span></a></div>
+ </article></div>
+ </section>
+  </main>
+  <script>
+(function(){
+'use strict';
+const favicon=document.getElementById('site-favicon');
+const preferred=favicon.getAttribute('data-image')||'';
+const names=[preferred];
+if(/^scatterbench2\.(?:png|jpe?g|webp|svg|ico)$/i.test(preferred)){
+  for(const ext of ['png','jpg','jpeg','webp','svg','ico'])names.push('scatterbench2.'+ext);
+}
+const candidates=[...new Set(names)].filter(Boolean);
+function probe(i){
+ if(i>=candidates.length)return;
+ const test=new Image();
+ test.onload=function(){
+    const name=candidates[i];
+    favicon.href=name;
+    const ext=name.split('.').pop().toLowerCase();
+    favicon.type=ext==='svg'?'image/svg+xml':ext==='webp'?'image/webp':ext==='png'?'image/png':ext==='ico'?'image/x-icon':'image/jpeg';
+ };
+ test.onerror=function(){probe(i+1);};
+ test.src=candidates[i];
+}
+probe(0);
+})();
+</script><script>
+(function(){
+'use strict';
+const stage=document.getElementById('youtube-stage');
+if(!stage)return;
+const videoId=stage.dataset.videoId || '';
+if(!/^[A-Za-z0-9_-]{11}$/.test(videoId))return;
+const play=stage.querySelector('.youtube-thumb');
+if(!play)return;
+play.addEventListener('click',function(){
+ const player=document.createElement('iframe');
+ player.src='https://www.youtube-nocookie.com/embed/'+videoId+'?autoplay=1&rel=0';
+ player.title='YouTube benchmark video';
+ player.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+ player.allowFullscreen=true;
+ player.referrerPolicy='strict-origin-when-cross-origin';
+ stage.replaceChildren(player);
+});
+})();
+</script>
+<script>
+(function(){
+'use strict';
+// Edit these two-line phrases to customize the homepage headline.
+const phrases = [["Performance measurements.","In one place."],["Lots of games.","Lots of hardware tests."],["Unthought of hardware.","Tested."]];
+const TYPE_MS = 65;
+const DELETE_MS = 35;
+const HOLD_MS = 2600;
+const NEXT_MS = 320;
+const title = document.getElementById('hero-title');
+const lines = [document.getElementById('type-first'), document.getElementById('type-second')];
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+let timer, phrase = 0, line = 0, count = 0, phase = 'type';
+function schedule(ms){
+  clearTimeout(timer);
+  if(!reduced.matches && !document.hidden) timer = setTimeout(tick, ms);
+}
+function active(i){ lines.forEach((el,j)=>el.classList.toggle('is-active',i===j)); }
+function tick(){
+  if(reduced.matches || document.hidden) return;
+  const target = phrases[phrase][line];
+  active(line);
+  if(phase === 'type'){
+    lines[line].textContent = target.slice(0, ++count);
+    if(count < target.length){ schedule(TYPE_MS); return; }
+    if(line === 0){ line = 1; count = 0; active(line); schedule(180); return; }
+    phase = 'delete'; schedule(HOLD_MS); return;
+  }
+  lines[line].textContent = target.slice(0, --count);
+  if(count > 0){ schedule(DELETE_MS); return; }
+  if(line === 1){ line = 0; count = phrases[phrase][0].length; active(line); schedule(90); return; }
+  phrase = (phrase + 1) % phrases.length;
+  line = 0; count = 0; phase = 'type'; schedule(NEXT_MS);
+}
+function reset(){
+  clearTimeout(timer);
+  phrase = 0; line = 0; count = 0; phase = 'type';
+  title.classList.toggle('is-typing', !reduced.matches);
+  if(reduced.matches){ lines.forEach((el,i)=>el.textContent=phrases[0][i]); active(-1); return; }
+  lines.forEach(el=>el.textContent=''); active(0); schedule(NEXT_MS);
+}
+document.addEventListener('visibilitychange',function(){
+  clearTimeout(timer);
+  if(!document.hidden) schedule(NEXT_MS);
+});
+if(reduced.addEventListener) reduced.addEventListener('change',reset);
+else if(reduced.addListener) reduced.addListener(reset);
+reset();
+})();
+</script>
+</body>
+</html>
