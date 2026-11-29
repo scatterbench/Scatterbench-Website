@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1a1a1a">
+  <meta name="description" content="Browse ScatterBench games, featured benchmarks, and performance results.">
+  <title>Games | ScatterBench</title>
+  <link rel="icon" type="image/png" href="scatterbench2.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+:root{color-scheme:dark;--bg:#1a1a1a;--panel:#232629;--panel-raised:#282c30;--panel-deep:#1d2023;--border:#383d42;--muted:#c2c7cb;--dim:#b3b9be;--text:#f5f4ee;--gold:#f3d875;--gold-light:#ffe9a2;--blue:#76c8eb;--green:#9bd7ac;--red:#ef9b9b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:16px/1.65 Arial,Helvetica,sans-serif}
+a{color:var(--gold)}a:hover{color:var(--gold-light)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+header{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:21px max(30px,calc((100% - 1160px)/2));border-bottom:1px solid var(--border);background:var(--bg)}
+header .logo{font-family:Inter,Arial,sans-serif;font-size:22px;font-weight:800;letter-spacing:-1px;color:#fff;text-decoration:none;white-space:nowrap;line-height:normal;-webkit-text-stroke:0}
+header .logo span{color:#f3de8a}
+header nav{display:flex;flex-wrap:wrap;gap:20px}
+header nav a{font-size:14px;font-weight:600;color:#d6d1bf;text-decoration:none}
+header nav a:hover,header nav a:focus-visible,header nav a.active{color:var(--gold)}
+main{max-width:1220px;margin:0 auto;padding:0 30px 32px;min-width:0}
+.hero{padding:42px 0 30px;border-bottom:1px solid var(--border);margin-bottom:26px}
+.eyebrow{font:700 13px/1.4 Arial,sans-serif;color:var(--gold);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:13px;overflow-wrap:anywhere}
+.hero h1{font-size:clamp(32px,4.1vw,53px);line-height:1.13;letter-spacing:-1.2px;margin:0 0 17px;overflow-wrap:anywhere}
+.hero h1 span{color:var(--gold)}
+.intro{font-size:16px;line-height:1.75;color:#e0e2e2;max-width:620px;margin:0 0 20px;overflow-wrap:anywhere}
+.button,.subtle-link,.open-benchmark{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:9px 14px;border:1px solid #50565a;border-radius:0;background:#2b2f32;color:var(--text);font-size:14px;font-weight:700;line-height:1.5;text-decoration:none;text-align:center}
+.button{background:var(--gold);border-color:var(--gold);color:#1a1a1a}
+.button:hover{background:var(--gold-light);border-color:var(--gold-light);color:#1a1a1a}
+.subtle-link:hover,.open-benchmark:hover{background:var(--panel-deep);border-color:var(--gold);color:var(--gold-light)}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 16px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.section-head h2{font-size:24px;line-height:1.3;letter-spacing:-.35px;margin:0;display:flex;align-items:center;gap:10px}
+.section-head h2::before{content:'';height:17px;width:3px;background:var(--gold);display:inline-block;flex:none}
+.featured-grid{display:grid;gap:12px}
+.benchmark{background:var(--panel);border:1px solid var(--border);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px;padding:20px;min-width:0}
+.benchmark-info{min-width:0;overflow-wrap:anywhere}
+.benchmark .category{display:inline-block;font-size:12px;font-weight:700;color:var(--gold);letter-spacing:.5px;border:1px solid var(--border);background:var(--panel-deep);padding:4px 7px;margin-bottom:9px}
+.benchmark h3{font-size:19px;line-height:1.35;margin:0 0 4px}
+.benchmark p{font-size:14px;line-height:1.55;margin:0;color:var(--muted)}
+.benchmark-side{display:grid;grid-template-columns:repeat(2,minmax(142px,1fr)) auto;align-items:stretch;gap:1px;background:var(--border);border:1px solid var(--border);min-width:0}
+.metric{background:var(--panel-deep);padding:15px 17px;border-top:2px solid #75663a;min-width:0}
+.metric .number{font:700 27px/1.15 Arial,sans-serif;color:var(--gold);font-variant-numeric:tabular-nums;letter-spacing:-.55px;white-space:nowrap}
+.metric .unit{font:600 11px/1.3 Arial,sans-serif;color:var(--muted);letter-spacing:0}
+.metric .name{font-size:12px;line-height:1.4;color:var(--muted);margin-top:7px}
+.open-benchmark{align-self:stretch;background:var(--panel-raised);border:0;color:var(--gold);white-space:nowrap}
+.open-benchmark:hover{box-shadow:inset 0 0 0 1px var(--gold)}
+.hero h1.typewriter{min-height:2.26em}
+.hero h1 .type-accent{color:var(--gold)}
+
+/* Categories-specific layout, using the same editorial design tokens. */
+[hidden]{display:none!important}
+input{font:inherit}
+.hero .intro{margin-bottom:0;max-width:760px}
+.section{margin:0 0 32px;scroll-margin-top:18px}
+.section-head>span{font-size:13px;color:var(--muted)}
+.category-tools{display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.category-tools label{position:relative;flex:1;min-width:0}
+.category-tools label:before{content:'⌕';position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:23px;color:var(--muted);pointer-events:none}
+.category-tools input,.detail-search{width:100%;min-height:42px;border:1px solid #50565a;border-radius:0;background:var(--panel-deep);color:var(--text);padding:9px 12px;font-size:14px}
+.category-tools input{padding-left:38px}
+input::placeholder{color:var(--dim)}
+.secondary-btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 14px;border:1px solid #50565a;border-radius:0;background:#2b2f32;color:var(--text);font-size:14px;font-weight:700;line-height:1.5;white-space:nowrap}
+.secondary-btn:hover{background:var(--panel-deep);border-color:var(--gold);color:var(--gold-light)}
+.category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.category-tile{display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:var(--panel);border:1px solid var(--border);border-left:3px solid #50565a;border-radius:0;padding:17px 19px;min-height:132px;color:var(--text);min-width:0}
+.category-tile:hover,.category-tile[aria-pressed="true"]{border-color:var(--gold);background:var(--panel-raised)}
+.tile-title{font-size:17px;line-height:1.35;font-weight:700;overflow-wrap:anywhere}
+.tile-desc{font-size:14px;color:var(--muted);margin-top:6px;line-height:1.55;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.tile-count{margin-top:auto;padding-top:12px;font-size:12px;font-weight:700;color:var(--gold)}
+.benchmark-grid{display:grid;gap:12px}
+.benchmark{color:var(--text);text-decoration:none}
+a.benchmark:hover{color:var(--text);border-color:#62645b}
+.benchmark-main{display:flex;align-items:center;gap:16px;min-width:0}
+.thumb{flex:0 0 100px;width:100px;height:66px;object-fit:cover;border:1px solid var(--border);background:var(--panel-deep)}
+.benchmark-side{grid-template-columns:repeat(var(--metric-count,2),minmax(142px,1fr)) auto}
+.benchmark-side.no-link{grid-template-columns:repeat(var(--metric-count,2),minmax(142px,1fr))}
+.benchmark-side.no-metrics{grid-template-columns:minmax(0,1fr)}
+.benchmark.no-side{grid-template-columns:minmax(0,1fr)}
+a.benchmark:hover .open-benchmark{background:var(--panel-deep);color:var(--gold-light);box-shadow:inset 0 0 0 1px var(--gold)}
+.view-row{display:flex;justify-content:center;margin-top:16px}
+.view-row:has(button[hidden]){display:none}
+.empty{background:var(--panel);border:1px dashed var(--border);padding:22px;color:var(--muted);font-size:14px}
+.category-detail{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.category-detail .section-head{border:0;padding:0;margin:0}
+.category-description{font-size:14px;line-height:1.55;color:var(--muted);margin:6px 0 0;overflow-wrap:anywhere}
+.detail-search{width:240px;max-width:100%;flex-shrink:0}
+footer{max-width:1160px;margin:0 auto;padding:18px 0 25px;border-top:1px solid var(--border);font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.footer-links{display:flex;gap:20px;flex-wrap:wrap}
+.footer-links a{color:var(--muted);text-decoration:none}.footer-links a:hover{color:var(--gold)}
+@media(max-width:1050px){.benchmark{grid-template-columns:minmax(0,1fr);gap:16px}.category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.benchmark-side{grid-template-columns:repeat(var(--metric-count,2),minmax(0,1fr)) auto}.benchmark-side.no-link{grid-template-columns:repeat(var(--metric-count,2),minmax(0,1fr))}.benchmark-side.no-metrics{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){main{padding:0 12px 24px}header{padding:13px 12px;gap:10px;align-items:flex-start}header nav{width:100%;gap:0 15px}header nav a{display:inline-flex;align-items:center;min-height:44px;font-size:14px}.hero{padding:23px 0 20px;margin-bottom:22px}.hero h1{font-size:clamp(28px,8vw,40px);letter-spacing:-.65px}.section-head h2{font-size:22px}.section{margin-bottom:24px}.benchmark{padding:14px}.benchmark-side,.benchmark-side.no-link{grid-template-columns:repeat(var(--metric-count,2),minmax(0,1fr))}.benchmark-side.no-metrics{grid-template-columns:minmax(0,1fr)}.metric{padding:13px 12px}.metric .number{font-size:25px;white-space:normal;overflow-wrap:anywhere}.open-benchmark{grid-column:1/-1;min-height:44px}.secondary-btn{min-height:44px}.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.category-tile{padding:13px;min-height:115px}.category-detail{flex-direction:column;align-items:stretch}.detail-search{width:100%}footer{margin:0 12px}}
+@media(max-width:400px){.metric .number{font-size:22px}.metric{padding:12px 9px}.thumb{flex-basis:68px;width:68px;height:52px}.benchmark-main{gap:10px}.category-tools{flex-wrap:wrap}.category-tools label{flex-basis:100%}}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes sb-quiet-reveal{from{opacity:.68;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+ .hero,.featured-grid,.category-grid{animation:sb-quiet-reveal 340ms ease-out}
+ header nav a,.secondary-btn,.category-tile,.benchmark,.open-benchmark{transition:color 160ms ease,background-color 160ms ease,border-color 160ms ease}
+ @media(hover:hover) and (pointer:fine){header nav a{position:relative}header nav a::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform 180ms ease}header nav a:hover::after,header nav a:focus-visible::after{transform:scaleX(1)}}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo" aria-label="ScatterBench home">Scatter<span>Bench</span></a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a class="active" aria-current="page" href="games.html">Games</a>
+      <a href="hardware.html">Hardware</a>
+      <a href="https://discord.gg/VrHx9UgXsH" target="_blank" rel="noopener noreferrer">Discord ↗</a>
+      <a href="https://www.youtube.com/@ScatterBench" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+      <a href="https://buymeacoffee.com/scatterbench" target="_blank" rel="noopener noreferrer">Donate ↗</a>
+    </nav>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="eyebrow">PC gaming / Benchmark library</div>
+      <h1>Browse <span>games.</span></h1>
+      <p class="intro">Explore detailed PC benchmarks organized by game. Select a game to find its performance results.</p>
+    </div>
+    <section class="section" id="featured-section" aria-labelledby="featured-heading">
+      <div class="section-head"><h2 id="featured-heading">Featured benchmarks</h2></div>
+      <div class="featured-grid" id="featured-list"></div>
+      <div class="view-row"><button id="more-featured" class="secondary-btn" type="button" hidden>Show more featured benchmarks</button></div>
+    </section>
+    <section class="section" aria-labelledby="browse-heading">
+      <div class="section-head"><h2 id="browse-heading">Browse games</h2><span id="category-count"></span></div>
+      <div class="category-tools"><label><span class="sr-only" style="position:absolute;left:-10000px">Search games</span><input id="category-search" type="search" placeholder="Search games or benchmarks…" autocomplete="off" aria-label="Search games or benchmarks"></label><button id="more-categories" type="button" class="secondary-btn" hidden>Show all</button></div>
+      <div class="category-grid" id="category-grid"></div>
+      <div class="empty" id="categories-empty" hidden>No games match your search.</div>
+    </section>
+    <section class="section" id="category-results" aria-labelledby="results-heading">
+      <div class="category-detail">
+        <div><div class="section-head"><h2 id="results-heading">Benchmarks</h2><span id="bench-count"></span></div><p class="category-description" id="category-description"></p></div>
+        <input id="benchmark-search" class="detail-search" type="search" placeholder="Search in this game…" aria-label="Search in selected game">
+      </div>
+      <div class="benchmark-grid" id="benchmark-list"></div>
+      <div class="empty" id="benchmarks-empty" hidden>No benchmarks match your selection yet.</div>
+      <div class="view-row"><button id="more-benchmarks" class="secondary-btn" type="button" hidden>Show more benchmarks</button></div>
+    </section>
+  </main>
+  <footer>ScatterBench · PC benchmark results <span class="footer-links"><a href="https://www.youtube.com/@ScatterBench" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://buymeacoffee.com/scatterbench" target="_blank" rel="noopener noreferrer">Donate</a></span></footer>
+  <script id="scatterbench-data" type="application/json">{"version":2,"categories":[{"slot":1,"name":"GTA 5 Enhanced","description":"All tests in GTA 5 Enhanced","benchmarks":[{"slot":1,"title":"GTA 5 Enhanced","badge":"","description":"All of the preset graphics settings plus frame upscaling and generation, tested.","average":"69.29","low":"44.39","link":"GTA_5_Enhanced","preview":"","featured":true}]}]}</script>
+  <script>
+  (() => {
+    'use strict';
+    let data = {categories:[]};
+    try { data = JSON.parse(document.getElementById('scatterbench-data').textContent); } catch (error) { console.error('Could not read benchmark data', error); }
+    const categories = Array.isArray(data.categories) ? data.categories : [];
+    const $ = id => document.getElementById(id);
+    const clean = value => String(value ?? '').trim();
+    const el = (tag, className, text) => { const node = document.createElement(tag); if (className) node.className = className; if (text !== undefined) node.textContent = text; return node; };
+    function safeUrl(value) {
+      const raw = clean(value);
+      if (!raw || /[\x00-\x1f]/.test(raw)) return null;
+      try { const url = new URL(raw, document.baseURI); return ['https:', 'http:', 'file:'].includes(url.protocol) ? raw : null; }
+      catch (_) { return null; }
+    }
+    let active = categories[0] ?? null;
+    let expandCategories = false, expandFeatured = false, shown = 20;
+    const featured = categories.flatMap(c => (Array.isArray(c.benchmarks)?c.benchmarks:[]).filter(b=>b.featured).map(b => ({...b,categoryName:c.name})));
+    const headingCount = (count, noun) => `${count} ${count===1?noun:noun==='game'?'games':noun+'s'}`;
+    function card(b, categoryName) {
+      const href = safeUrl(b.link);
+      const card = el(href?'a':'article','benchmark');
+      if (href) { card.setAttribute('href',href); if (/^https?:\/\//i.test(href)) { card.target='_blank'; card.rel='noopener noreferrer'; } }
+      const main = el('div','benchmark-main');
+      const preview = safeUrl(b.preview);
+      if (preview) { const img=el('img','thumb'); img.src=preview; img.alt=''; img.loading='lazy'; img.referrerPolicy='no-referrer'; main.append(img); }
+      const info=el('div','benchmark-info');
+      info.append(el('div','category',clean(b.badge)||clean(categoryName)||'BENCHMARK'));
+      info.append(el('h3','',clean(b.title)||'Untitled benchmark'));
+      if (clean(b.description)) info.append(el('p','',clean(b.description)));
+      main.append(info);
+      card.append(main);
+      const metrics=el('div','benchmark-side');
+      for (const [value,label] of [[b.average,'Average framerate'],[b.low,'1% low framerate']]) {
+        if (!clean(value)) continue;
+        const block=el('div','metric');
+        const number=el('div','number',clean(value)+' ');
+        number.append(el('span','unit','FPS'));
+        block.append(number,el('div','name',label));
+        metrics.append(block);
+      }
+      const metricCount=metrics.childElementCount;
+      metrics.style.setProperty('--metric-count',String(Math.max(1,metricCount)));
+      metrics.classList.toggle('no-link',!href);
+      metrics.classList.toggle('no-metrics',!metricCount);
+      if(href) metrics.append(el('span','open-benchmark','View results ↗'));
+      if(metrics.childElementCount) card.append(metrics);
+      else card.classList.add('no-side');
+      return card;
+    }
+    function categoryMatches(c, term) {
+      return clean(c.name).toLowerCase().includes(term) || clean(c.description).toLowerCase().includes(term) || (c.benchmarks||[]).some(b=>[b.title,b.badge,b.description].some(s=>clean(s).toLowerCase().includes(term)));
+    }
+    function drawCategories() {
+      const term=clean($('category-search').value).toLowerCase();
+      const filtered=categories.filter(c=>categoryMatches(c,term));
+      $('category-count').textContent=headingCount(filtered.length,'game');
+      $('categories-empty').hidden=filtered.length!==0;
+      const display=expandCategories?filtered:filtered.slice(0,12);
+      const fragment=document.createDocumentFragment();
+      for (const c of display) {
+        const tile=el('button','category-tile'); tile.type='button';
+        tile.setAttribute('aria-pressed',String(active?.slot===c.slot));
+        tile.append(el('span','tile-title',clean(c.name)||`Game ${c.slot}`));
+        if (clean(c.description)) tile.append(el('span','tile-desc',clean(c.description)));
+        tile.append(el('span','tile-count',headingCount((c.benchmarks||[]).length,'benchmark')));
+        tile.addEventListener('click',()=>{active=c;shown=20;$('benchmark-search').value=''; drawCategories(); drawBenchmarks(); document.getElementById('category-results').scrollIntoView({behavior:'smooth',block:'start'});});
+        fragment.append(tile);
+      }
+      $('category-grid').replaceChildren(fragment);
+      $('more-categories').hidden=filtered.length<=12;
+      $('more-categories').textContent=expandCategories?'Show fewer':'Show all '+filtered.length;
+    }
+    function drawFeatured() {
+      $('featured-section').hidden=featured.length===0;
+      const list=expandFeatured?featured:featured.slice(0,4);
+      $('featured-list').replaceChildren(...list.map(b=>card(b,b.categoryName)));
+      $('more-featured').hidden=featured.length<=4;
+      $('more-featured').textContent=expandFeatured?'Show fewer':'Show all '+featured.length+' featured';
+    }
+    function drawBenchmarks() {
+      if (!active) {
+        $('results-heading').textContent='Benchmarks';$('bench-count').textContent='0 benchmarks';
+        $('category-description').textContent='Add games and benchmarks using the ScatterBench HTML generator.';
+        $('benchmark-list').replaceChildren();$('benchmarks-empty').hidden=false;$('more-benchmarks').hidden=true;
+        return;
+      }
+      $('results-heading').textContent=clean(active.name)||`Game ${active.slot}`;
+      $('category-description').textContent=clean(active.description);
+      const term=clean($('benchmark-search').value).toLowerCase();
+      const filtered=(active.benchmarks||[]).filter(b=>[b.title,b.badge,b.description].some(s=>clean(s).toLowerCase().includes(term)));
+      $('bench-count').textContent=headingCount(filtered.length,'benchmark');
+      $('benchmark-list').replaceChildren(...filtered.slice(0,shown).map(b=>card(b,active.name)));
+      $('benchmarks-empty').hidden=filtered.length!==0;
+      $('more-benchmarks').hidden=filtered.length<=shown;
+      $('more-benchmarks').textContent=`Show more (${Math.min(20,filtered.length-shown)} of ${filtered.length-shown} remaining)`;
+    }
+    $('category-search').addEventListener('input',drawCategories);
+    $('benchmark-search').addEventListener('input',()=>{shown=20;drawBenchmarks();});
+    $('more-categories').addEventListener('click',()=>{expandCategories=!expandCategories;drawCategories();});
+    $('more-featured').addEventListener('click',()=>{expandFeatured=!expandFeatured;drawFeatured();});
+    $('more-benchmarks').addEventListener('click',()=>{shown+=20;drawBenchmarks();});
+    drawCategories();drawFeatured();drawBenchmarks();
+  })();
+  </script>
+</body>
+</html>
